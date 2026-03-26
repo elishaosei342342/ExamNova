@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="data:,"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ExamNova — Take Exam</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="../css/style.css" rel="stylesheet"/>
+</head>
+<body class="bg-light">
+
+<!-- Exam Header Bar -->
+<nav class="navbar navbar-dark px-4 py-2">
+  <span class="navbar-brand" id="exam-title">Loading exam...</span>
+  <div class="d-flex align-items-center gap-3">
+    <span class="text-white-50 small">Time Remaining:</span>
+    <span id="exam-timer">--:--</span>
+    <button class="btn btn-danger btn-sm" onclick="confirmSubmit()">
+      <i class="bi bi-check-circle me-1"></i>Submit Exam
+    </button>
+  </div>
+</nav>
+
+<div class="container-fluid py-3">
+  <div class="row g-3">
+
+    <!-- Question Area -->
+    <div class="col-md-9">
+      <div class="card" id="question-card">
+        <div class="card-header bg-primary text-white d-flex justify-content-between">
+          <span id="question-number">Question 1</span>
+          <span id="question-marks" class="badge bg-light text-dark"></span>
+        </div>
+        <div class="card-body">
+          <p class="fs-5 fw-semibold mb-4" id="question-text">Loading...</p>
+          <div id="answer-area"></div>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+          <button class="btn btn-outline-secondary" id="prev-btn"
+                  onclick="navigateQuestion(-1)">
+            <i class="bi bi-arrow-left"></i> Previous
+          </button>
+          <button class="btn btn-primary" id="next-btn"
+                  onclick="navigateQuestion(1)">
+            Next <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Navigator -->
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-header bg-dark text-white">
+          <i class="bi bi-grid-3x3 me-2"></i>Questions
+        </div>
+        <div class="card-body">
+          <div id="question-nav" class="d-flex flex-wrap gap-2 mb-3"></div>
+          <hr/>
+          <div class="small">
+            <span class="q-btn answered me-1">✓</span> Answered<br/>
+            <span class="q-btn unanswered me-1"> </span> Unanswered<br/>
+            <span class="q-btn current me-1"> </span> Current
+          </div>
+        </div>
+      </div>
+
+      <!-- Anti-cheat warning -->
+      <div class="card mt-3 border-warning">
+        <div class="card-body p-2">
+          <small class="text-warning fw-bold">
+            <i class="bi bi-exclamation-triangle"></i>
+            Stay in fullscreen. Tab switching is monitored.
+          </small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Submit Confirmation Modal -->
+<div class="modal fade" id="submitModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Submit Exam?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="submit-summary">
+        Are you sure you want to submit your exam?
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Continue Exam</button>
+        <button class="btn btn-danger" onclick="submitExam()">
+          <i class="bi bi-check-circle me-1"></i>Yes, Submit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/student.js"></script>
+</body>
+</html>

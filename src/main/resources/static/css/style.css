@@ -1,0 +1,165 @@
+/* =============================================
+   ExamNova — Global Styles
+   ============================================= */
+
+:root {
+  --primary:     #4f46e5;
+  --primary-dark:#3730a3;
+  --success:     #10b981;
+  --danger:      #ef4444;
+  --warning:     #f59e0b;
+  --dark:        #1e1b4b;
+  --light-bg:    #f5f3ff;
+  --card-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--light-bg);
+  color: #1f2937;
+}
+
+/* ── Navbar ── */
+.navbar-brand { font-weight: 700; font-size: 1.4rem; color: white !important; }
+.navbar { background: var(--dark) !important; }
+.nav-link { color: rgba(255,255,255,0.85) !important; }
+.nav-link:hover { color: white !important; }
+
+/* ── Cards ── */
+.card {
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: var(--card-shadow);
+}
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  font-weight: 600;
+}
+
+/* ── Stat Cards ── */
+.stat-card {
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stat-card .stat-number { font-size: 2rem; font-weight: 700; }
+.stat-card .stat-icon   { font-size: 2.5rem; opacity: 0.7; }
+.stat-card.purple { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+.stat-card.green  { background: linear-gradient(135deg, #10b981, #059669); }
+.stat-card.orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.stat-card.red    { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+/* ── Login Page ── */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+}
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px !important;
+  padding: 2rem;
+}
+.login-logo {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.login-logo h2 {
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 2rem;
+}
+.login-logo p { color: #6b7280; font-size: 0.9rem; }
+
+/* ── Buttons ── */
+.btn-primary {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.btn-primary:hover {
+  background: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+}
+
+/* ── Tables ── */
+.table th {
+  background: var(--dark);
+  color: white;
+  font-weight: 500;
+}
+.table-hover tbody tr:hover { background: #ede9fe; }
+
+/* ── Exam Timer ── */
+#exam-timer {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+#exam-timer.warning { color: var(--warning); }
+#exam-timer.danger  { color: var(--danger);  animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ── Question Navigator ── */
+.q-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.q-btn.answered    { background: var(--success) !important; color: white !important; border: none; }
+.q-btn.current     { background: var(--primary) !important; color: white !important; border: none; }
+.q-btn.unanswered  { background: #e5e7eb; color: #374151; border: none; }
+
+/* ── Sidebar ── */
+.sidebar {
+  min-height: 100vh;
+  background: var(--dark);
+  padding: 1rem 0;
+  width: 240px;
+  position: fixed;
+  top: 0; left: 0;
+}
+.sidebar .nav-link {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0;
+  transition: background 0.2s;
+}
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: rgba(255,255,255,0.1) !important;
+}
+.sidebar .nav-link i { width: 20px; margin-right: 8px; }
+.main-content { margin-left: 240px; padding: 2rem; }
+
+/* ── Badges ── */
+.badge-draft     { background: #6b7280; }
+.badge-scheduled { background: var(--primary); }
+.badge-ongoing   { background: var(--success); }
+.badge-completed { background: var(--dark); }
+.badge-cancelled { background: var(--danger); }
+
+/* ── Alerts ── */
+#alert-box {
+  position: fixed;
+  top: 20px; right: 20px;
+  z-index: 9999;
+  min-width: 300px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main-content { margin-left: 0; }
+}
